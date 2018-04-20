@@ -1,0 +1,206 @@
+:student: link:Student[Student]
+:filter: link:FilterGrammar[filter]
+:toc:
+
+The Students API provides access to {student} object data.
+
+== GET /api/students
+Returns a list of {student}s.
+
+=== Query Params
+sort:: A {student} property to sort on. Default is `Id`.
+dir:: Either `asc` or `desc`; determines direction of sort. Default is `asc`.
+skip:: The number of records to ignore from the beginning of the results. Ignored if 0.
+take:: The number of records to return, starting after skip. Ignored if 0.
+filter:: Using the {filter} DSL, limits the results by checking :student: properties for specific values.
+
+=== Examples
+.`/api/students`
+====
+[source,json]
+----
+{
+    "students": [
+        {
+            "id": 2,
+            "paCyberId": 0,
+            "paSecuredId": 0,
+            "firstName": "Bob",
+            "middleInitial": null,
+            "lastName": "Testy",
+            "grade": 0,
+            "dateOfBirth": "0001-01-01T00:00:00",
+            "street1": null,
+            "street2": null,
+            "city": null,
+            "state": null,
+            "zipCode": null,
+            "isSpecialEducation": false,
+            "currentIep": "0001-01-01T00:00:00",
+            "formerIep": "0001-01-01T00:00:00",
+            "schoolDistrictId": 0
+        },
+        {
+            "id": 1002,
+            "paCyberId": 123456789,
+            "paSecuredId": 12345678,
+            "firstName": "Some",
+            "middleInitial": "S",
+            "lastName": "Student",
+            "grade": 12,
+            "dateOfBirth": "2000-02-28T00:00:00",
+            "street1": "Some Street",
+            "street2": "Apt 1",
+            "city": "Pittsburgh",
+            "state": "PA",
+            "zipCode": "15000",
+            "isSpecialEducation": false,
+            "currentIep": "2017-04-18T00:00:00",
+            "formerIep": "2015-06-09T00:00:00",
+            "schoolDistrictId": 234567890
+        }
+    ]
+}
+----
+====
+
+.`/api/students?sort=firstname&dir=desc`
+====
+[source,json]
+----
+{
+    "students": [
+        {
+            "id": 1002,
+            "paCyberId": 123456789,
+            "paSecuredId": 12345678,
+            "firstName": "Some",
+            "middleInitial": "S",
+            "lastName": "Student",
+            "grade": 12,
+            "dateOfBirth": "2000-02-28T00:00:00",
+            "street1": "Some Street",
+            "street2": "Apt 1",
+            "city": "Pittsburgh",
+            "state": "PA",
+            "zipCode": "15000",
+            "isSpecialEducation": false,
+            "currentIep": "2017-04-18T00:00:00",
+            "formerIep": "2015-06-09T00:00:00",
+            "schoolDistrictId": 234567890
+        },
+        {
+            "id": 2,
+            "paCyberId": 0,
+            "paSecuredId": 0,
+            "firstName": "Bob",
+            "middleInitial": null,
+            "lastName": "Testy",
+            "grade": 0,
+            "dateOfBirth": "0001-01-01T00:00:00",
+            "street1": null,
+            "street2": null,
+            "city": null,
+            "state": null,
+            "zipCode": null,
+            "isSpecialEducation": false,
+            "currentIep": "0001-01-01T00:00:00",
+            "formerIep": "0001-01-01T00:00:00",
+            "schoolDistrictId": 0
+        }
+    ]
+}
+----
+====
+
+.`/api/students?skip=1&take=1`
+====
+[source,json]
+----
+{
+    "students": [
+        {
+            "id": 2,
+            "paCyberId": 0,
+            "paSecuredId": 0,
+            "firstName": "Bob",
+            "middleInitial": null,
+            "lastName": "Testy",
+            "grade": 0,
+            "dateOfBirth": "0001-01-01T00:00:00",
+            "street1": null,
+            "street2": null,
+            "city": null,
+            "state": null,
+            "zipCode": null,
+            "isSpecialEducation": false,
+            "currentIep": "0001-01-01T00:00:00",
+            "formerIep": "0001-01-01T00:00:00",
+            "schoolDistrictId": 0
+        }
+    ]
+}
+----
+====
+
+.`/api/students?filter=(firstname%20eq%20Some)`
+====
+[source,json]
+----
+{
+    "students": [
+        {
+            "id": 1002,
+            "paCyberId": 123456789,
+            "paSecuredId": 12345678,
+            "firstName": "Some",
+            "middleInitial": "S",
+            "lastName": "Student",
+            "grade": 12,
+            "dateOfBirth": "2000-02-28T00:00:00",
+            "street1": "Some Street",
+            "street2": "Apt 1",
+            "city": "Pittsburgh",
+            "state": "PA",
+            "zipCode": "15000",
+            "isSpecialEducation": false,
+            "currentIep": "2017-04-18T00:00:00",
+            "formerIep": "2015-06-09T00:00:00",
+            "schoolDistrictId": 234567890
+        }
+    ]
+}
+----
+====
+
+== GET /api/students/{id}
+Returns a single {student} by ID.
+
+=== Examples
+.`/api/students/1002`
+====
+[source,json]
+----
+{
+    "student": {
+        "id": 1002,
+        "paCyberId": 123456789,
+        "paSecuredId": 12345678,
+        "firstName": "Some",
+        "middleInitial": "S",
+        "lastName": "Student",
+        "grade": 12,
+        "dateOfBirth": "2000-02-28T00:00:00",
+        "street1": "Some Street",
+        "street2": "Apt 1",
+        "city": "Pittsburgh",
+        "state": "PA",
+        "zipCode": "15000",
+        "isSpecialEducation": false,
+        "currentIep": "2017-04-18T00:00:00",
+        "formerIep": "2015-06-09T00:00:00",
+        "schoolDistrictId": 234567890
+    }
+}
+----
+====

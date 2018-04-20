@@ -1,6 +1,6 @@
-== Data
-=== link:Student[Student]
+* Data
+** link:Student[Student]
 
-== API
-=== link:Auth-API[Auth]
-=== link:Students-API[Students]
+* API
+** link:Auth-API[Auth]
+** link:Students-API[Students]

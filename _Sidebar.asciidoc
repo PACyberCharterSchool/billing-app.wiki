@@ -2,4 +2,5 @@
 === link:Student[Student]
 
 == API
+=== link:Auth-API[Auth]
 === link:Students-API[Students]
